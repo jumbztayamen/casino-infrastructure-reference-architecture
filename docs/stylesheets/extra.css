@@ -1,0 +1,226 @@
+/* Modern Casino Architecture UI */
+
+/* Variables & Theming */
+:root {
+  --md-primary-fg-color:        #B71C1C; /* Deep Red */
+  --md-primary-fg-color--light: #E53935;
+  --md-primary-fg-color--dark:  #8B0000;
+  --md-accent-fg-color:        #FFD700; /* Gold */
+  
+  --glass-bg: rgba(255, 255, 255, 0.05);
+  --glass-border: 1px solid rgba(255, 255, 255, 0.1);
+  --card-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+  --hover-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+}
+
+[data-md-color-scheme="slate"] {
+  --glass-bg: rgba(30, 41, 59, 0.7);
+  --glass-border: 1px solid rgba(255, 255, 255, 0.05);
+  --md-code-bg-color: #1e293b;
+}
+
+/* Global Typography Enhancements */
+body {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+.md-typeset h1 {
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    background: -webkit-linear-gradient(120deg, var(--md-primary-fg-color--light), var(--md-primary-fg-color--dark));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    margin-bottom: 1.5em;
+}
+
+.md-typeset h2 {
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    border-bottom: 2px solid var(--md-primary-fg-color--light);
+    display: inline-block;
+    padding-bottom: 5px;
+}
+
+/* Modern Cards / Admonitions */
+.md-typeset .admonition, 
+.md-typeset details {
+    border-radius: 12px;
+    box-shadow: var(--card-shadow);
+    border: none;
+    background: var(--glass-bg);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.md-typeset .admonition:hover {
+    box-shadow: var(--hover-shadow);
+    transform: translateY(-2px);
+}
+
+.md-typeset .admonition-title, 
+.md-typeset summary {
+    font-weight: 600;
+    border-top-left-radius: 12px;
+    border-top-right-radius: 12px;
+}
+
+/* Landing Page: Hero Section */
+.hero-section {
+    text-align: center;
+    padding: 6rem 1rem;
+    margin: -2rem -2rem 4rem -2rem; /* Break out of container */
+    background: linear-gradient(135deg, #1a1a1a 0%, #2c0b0b 100%);
+    color: white;
+    position: relative;
+    overflow: hidden;
+}
+
+.hero-section::before {
+    content: "";
+    position: absolute;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background: radial-gradient(circle at 50% 50%, rgba(255, 0, 0, 0.1) 0%, transparent 50%);
+    pointer-events: none;
+}
+
+.hero-title {
+    font-size: 3.5rem;
+    font-weight: 900;
+    line-height: 1.2;
+    margin-bottom: 1rem;
+    background: linear-gradient(to right, #ffffff, #e0e0e0);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.hero-subtitle {
+    font-size: 1.25rem;
+    opacity: 0.9;
+    max-width: 600px;
+    margin: 0 auto 2rem auto;
+}
+
+.hero-buttons {
+    display: flex;
+    gap: 1rem;
+    justify-content: center;
+}
+
+.btn {
+    display: inline-block;
+    padding: 0.8rem 1.5rem;
+    border-radius: 50px;
+    text-decoration: none !important;
+    font-weight: 600;
+    transition: all 0.3s ease;
+}
+
+.btn-primary {
+    background: var(--md-primary-fg-color);
+    color: white !important;
+    box-shadow: 0 4px 15px rgba(211, 47, 47, 0.4);
+}
+
+.btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(211, 47, 47, 0.6);
+    background: var(--md-primary-fg-color--light);
+}
+
+.btn-secondary {
+    background: rgba(255,255,255,0.1);
+    color: white !important;
+    backdrop-filter: blur(5px);
+    border: 1px solid rgba(255,255,255,0.2);
+}
+
+.btn-secondary:hover {
+    background: rgba(255,255,255,0.2);
+    transform: translateY(-2px);
+}
+
+/* Landing Page: Feature Grid */
+.feature-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 2rem;
+    margin-top: 3rem;
+}
+
+.feature-card {
+    background: var(--md-bg-color);
+    padding: 2rem;
+    border-radius: 16px;
+    border: 1px solid rgba(128, 128, 128, 0.1);
+    box-shadow: var(--card-shadow);
+    transition: all 0.3s ease;
+}
+
+[data-md-color-scheme="slate"] .feature-card {
+    background: #1e293b; 
+    border: 1px solid rgba(255,255,255,0.05);
+}
+
+.feature-card:hover {
+    transform: translateY(-5px);
+    box-shadow: var(--hover-shadow);
+    border-color: var(--md-primary-fg-color);
+}
+
+.feature-icon {
+    font-size: 2.5rem;
+    margin-bottom: 1rem;
+    color: var(--md-primary-fg-color);
+}
+
+.feature-title {
+    font-size: 1.25rem;
+    font-weight: 700;
+    margin-bottom: 0.5rem;
+    color: var(--md-typeset-color);
+}
+
+.feature-desc {
+    font-size: 0.95rem;
+    opacity: 0.8;
+    line-height: 1.6;
+}
+
+/* Table Polish */
+.md-typeset table:not([class]) {
+    font-size: 0.9rem;
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+}
+
+.md-typeset table:not([class]) th {
+    background-color: rgba(0,0,0,0.03);
+    font-weight: 600;
+}
+
+[data-md-color-scheme="slate"] .md-typeset table:not([class]) th {
+    background-color: rgba(255,255,255,0.05);
+}
+
+/* Mermaid Customization Helpers */
+.mermaid {
+    background: rgba(255,255,255,0.02);
+    padding: 1rem;
+    border-radius: 12px;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+}
+
+::-webkit-scrollbar-thumb {
+    background-color: rgba(128, 128, 128, 0.3);
+    border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background-color: var(--md-primary-fg-color);
+}

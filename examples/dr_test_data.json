@@ -1,0 +1,7 @@
+{
+  "test_date": "2026-01-10",
+  "scope": "Tier0 payment and wallet failover",
+  "outcome": "PASS",
+  "issues": ["cache invalidation observed and fixed"],
+  "evidence": ["logs/payment-service-20260110.log","screenshot-traffic-manager-20260110.png"]
+}

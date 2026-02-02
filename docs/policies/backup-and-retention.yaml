@@ -1,0 +1,18 @@
+# Backup and Retention Policy
+controls:
+  - id: BR-01
+    name: Daily Backups
+    description: All Tier0 and Tier1 data must be backed up daily with automated verification.
+    enforcement: Scheduled backup jobs, monitoring alerts, evidence in DR pack
+  - id: BR-02
+    name: Retention Period
+    description: Backups must be retained for at least 90 days for Tier0, 30 days for Tier1, and 7 days for Tier2.
+    enforcement: Backup config, periodic audit
+  - id: BR-03
+    name: Offsite Replication
+    description: All Tier0 backups must be replicated to a geographically separate region.
+    enforcement: Cloud backup config, DR test evidence
+  - id: BR-04
+    name: Restore Testing
+    description: Backups must be tested for restorability at least quarterly.
+    enforcement: DR test schedule, restore logs, evidence in audit pack

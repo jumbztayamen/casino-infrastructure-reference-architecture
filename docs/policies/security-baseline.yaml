@@ -1,0 +1,26 @@
+# Security Baseline Policy
+controls:
+  - id: SB-01
+    name: Encryption in Transit
+    description: All data in transit must be encrypted using TLS 1.2+.
+    enforcement: Network policies, load balancer config, automated tests
+  - id: SB-02
+    name: Encryption at Rest
+    description: All persistent data must be encrypted at rest using AES-256 or equivalent.
+    enforcement: Cloud storage config, DB encryption, periodic audit
+  - id: SB-03
+    name: Multi-Factor Authentication
+    description: All operator and admin access must require MFA.
+    enforcement: IAM policy, SSO integration, quarterly review
+  - id: SB-04
+    name: Vulnerability Management
+    description: All systems must be scanned for vulnerabilities monthly and patched within SLA.
+    enforcement: Automated scanner, patch management, evidence in audit pack
+  - id: SB-05
+    name: Least Privilege
+    description: Access must be granted on a least-privilege basis and reviewed quarterly.
+    enforcement: IAM review, access logs, approval workflow
+  - id: SB-06
+    name: Segregation of Duties
+    description: No single operator may deploy and approve the same change to production.
+    enforcement: CI/CD config, CAB review, audit log

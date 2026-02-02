@@ -1,0 +1,18 @@
+# Monitoring and Alerting Policy
+controls:
+  - id: MA-01
+    name: Golden Signals
+    description: All Tier0 and Tier1 services must be monitored for latency, errors, saturation, and throughput.
+    enforcement: Monitoring config, alert rules, runbook reference
+  - id: MA-02
+    name: Alert Escalation
+    description: Critical alerts must page on-call within 2 minutes; non-critical within 30 minutes.
+    enforcement: PagerDuty config, alert logs
+  - id: MA-03
+    name: Runbook Linkage
+    description: Every alert must reference a runbook for remediation steps.
+    enforcement: Alert config, runbook index
+  - id: MA-04
+    name: Alert Fatigue Prevention
+    description: No alert should fire more than 3 times per hour without suppression or escalation.
+    enforcement: Alert config, suppression rules, incident review

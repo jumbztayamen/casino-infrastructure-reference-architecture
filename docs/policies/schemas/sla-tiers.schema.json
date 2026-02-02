@@ -1,0 +1,23 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "type": "object",
+  "required": ["tiers"],
+  "additionalProperties": false,
+  "properties": {
+    "tiers": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["name","availability_target","measurement_window"],
+        "additionalProperties": false,
+        "properties": {
+          "name": {"type":"string"},
+          "description": {"type":"string"},
+          "availability_target": {"type":"number"},
+          "measurement_window": {"type":"string"},
+          "breach_definition": {"type":"string"}
+        }
+      }
+    }
+  }
+}

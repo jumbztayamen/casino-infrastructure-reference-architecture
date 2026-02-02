@@ -1,0 +1,17 @@
+golden_signals:
+  Tier0:
+    - latency: 95th_percentile_ms < 200
+    - errors: error_rate < 0.1%
+    - saturation: CPU < 80%
+    - throughput: transactions_per_second >= baseline
+  Tier1:
+    - latency: 95th_percentile_ms < 500
+    - errors: error_rate < 0.5%
+  Tier2:
+    - latency: 95th_percentile_ms < 1000
+    - errors: error_rate < 1.0%
+
+alerting:
+  default_window_minutes: 5
+  paging_hours: 24x7 for Tier0, 9x5 for Tier1/2
+  runbook_required: true

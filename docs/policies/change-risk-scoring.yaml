@@ -1,0 +1,26 @@
+dimensions:
+  blast_radius:
+    description: Scope of impact
+    scale: 0-5
+  rollback_complexity:
+    description: Difficulty to roll back
+    scale: 0-5
+  peak_window:
+    description: Whether change occurs in peak business hours
+    scale: 0-3
+  vendor_dependency:
+    description: Reliance on third-party components
+    scale: 0-3
+  data_integrity_risk:
+    description: Potential for data loss or corruption
+    scale: 0-5
+
+thresholds:
+  low: 0-5
+  medium: 6-12
+  high: 13-21
+
+approval_requirements:
+  low: peer_review
+  medium: cab_approval
+  high: cab_plus_exec

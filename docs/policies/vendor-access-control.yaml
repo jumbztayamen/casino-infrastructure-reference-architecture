@@ -1,0 +1,18 @@
+# Vendor Access Control Policy
+controls:
+  - id: VA-01
+    name: Vendor Account Segregation
+    description: Vendors must use dedicated accounts with scoped permissions for all integrations.
+    enforcement: IAM config, vendor onboarding checklist
+  - id: VA-02
+    name: Access Review
+    description: All vendor access must be reviewed monthly and revoked if no longer required.
+    enforcement: Access logs, review evidence, ticketing system
+  - id: VA-03
+    name: Emergency Access
+    description: Emergency vendor access must be time-limited and logged, with post-access review.
+    enforcement: Temporary credentials, audit log, CAB review
+  - id: VA-04
+    name: Data Egress Monitoring
+    description: All data transfers to vendors must be logged and monitored for anomalies.
+    enforcement: SIEM config, alerting, incident response runbook

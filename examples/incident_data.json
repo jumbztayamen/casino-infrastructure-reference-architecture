@@ -1,0 +1,12 @@
+{
+  "date_range": "2026-01-20 to 2026-01-26",
+  "incidents": [
+    {"id":"INC-1001","sev":1,"summary":"Payment gateway degradation","duration_minutes":18,"revenue_impact":50000},
+    {"id":"INC-1002","sev":2,"summary":"Lobby latency spike","duration_minutes":40,"revenue_impact":2000},
+    {"id":"INC-1003","sev":2,"summary":"Profile service errors","duration_minutes":25,"revenue_impact":500}
+  ],
+  "changes": [
+    {"id":"CHG-2001","result":"success"},
+    {"id":"CHG-2002","result":"rollback"}
+  ]
+}

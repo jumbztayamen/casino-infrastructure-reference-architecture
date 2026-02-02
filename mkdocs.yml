@@ -1,0 +1,94 @@
+site_name: Casino Infrastructure Reference Architecture
+site_description: Reference architecture for 24x7 casino and online gaming operations
+theme:
+  name: material
+  palette:
+    - scheme: default
+      primary: red
+      accent: indigo
+      toggle:
+        icon: material/brightness-7
+        name: Switch to dark mode
+    - scheme: slate
+      primary: red
+      accent: indigo
+      toggle:
+        icon: material/brightness-4
+        name: Switch to light mode
+  features:
+    - navigation.tabs
+    - navigation.tabs.sticky
+    - navigation.sections
+    - navigation.top
+    - navigation.tracker
+    - navigation.instant
+    - navigation.expand
+    - search.suggest
+    - search.highlight
+    - search.share
+    - content.code.copy
+    - content.tabs.link
+    - content.tooltips
+  font:
+    text: Inter
+    code: JetBrains Mono
+  icon:
+    logo: material/cards-playing-outline
+    repo: fontawesome/brands/github
+repo_url: https://github.com/jumbztayamen
+repo_name: jumbztayamen
+edit_uri: edit/main/docs/
+extra_css:
+  - stylesheets/extra.css
+
+nav:
+  - Home: index.md
+  - Architecture Principles: architecture-principles.md
+  - Platform Tiering: platform-tiering.md
+  - Availability Patterns: availability-patterns.md
+  - Network Segmentation: network-segmentation.md
+  - Security Baseline: security-baseline.md
+  - Vendor Boundary Model: vendor-boundary-model.md
+  - Change & Release Governance: change-and-release-governance.md
+  - Incident Response: incident-response.md
+  - Incident Severity Model: incident-severity-model.md
+  - CI/CD Governance: ci-cd.md
+  - DR & BCP Strategy: dr-bcp-strategy.md
+  - Governance:
+    - ITIL Overview: governance/itil-overview.md
+    - CAB Process: governance/cab-process.md
+    - QBR & Vendor Governance: governance/qbr-vendor-governance.md
+    - RCA Standard: governance/rca-standard.md
+    - Service Catalog: governance/service-catalog.md
+  - Runbooks:
+    - Sev1 Incident: runbooks/RB-Sev1-Incident.md
+    - Sev2 Incident: runbooks/RB-Sev2-Incident.md
+    - Infrastructure Change: runbooks/RB-Infrastructure-Change.md
+    - Vendor Escalation: runbooks/RB-Vendor-Escalation.md
+    - DR Failover: runbooks/RB-DR-Failover.md
+  - Reports:
+    - Weekly Ops: reports/sample-weekly-ops-report.md
+    - DR Test: reports/sample-dr-test-report.md
+  - Diagrams:
+    - High-Level Platform Architecture: diagrams/high-level-platform-architecture.md
+    - Core vs Non-core Services: diagrams/core-vs-noncore-services.md
+    - Failover Patterns: diagrams/failover-patterns.md
+    - Vendor Integration Boundaries: diagrams/vendor-integration-boundaries.md
+    - Zero Trust Network: diagrams/zero-trust-network.md
+    - Incident Response Lifecycle: diagrams/incident-response-lifecycle.md
+    - CI/CD Governance Pipeline: diagrams/ci-cd-governance.md
+  - Policies:
+    - Security Baseline: policies/security-baseline.yaml
+    - Backup & Retention: policies/backup-and-retention.yaml
+    - Vendor Access Control: policies/vendor-access-control.yaml
+    - Monitoring & Alerting: policies/monitoring-alerting.yaml
+markdown_extensions:
+  - admonition
+  - toc:
+      permalink: true
+  - pymdownx.superfences:
+      custom_fences:
+        - name: mermaid
+          class: mermaid
+          format: !!python/name:pymdownx.superfences.fence_code_format
+  - pymdownx.highlight

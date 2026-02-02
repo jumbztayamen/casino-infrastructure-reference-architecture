@@ -1,0 +1,21 @@
+services:
+  - name: payments
+    tier: Tier0
+    rto_minutes: 15
+    rpo_minutes: 1
+    dependencies: [wallet-db, payment-gateway]
+  - name: wallet
+    tier: Tier0
+    rto_minutes: 15
+    rpo_minutes: 1
+    dependencies: [ledger-db]
+  - name: lobby
+    tier: Tier1
+    rto_minutes: 60
+    rpo_minutes: 5
+    dependencies: [profile-service]
+  - name: crm-sync
+    tier: Tier2
+    rto_minutes: 240
+    rpo_minutes: 60
+    dependencies: []

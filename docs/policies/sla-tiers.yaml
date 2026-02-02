@@ -1,0 +1,16 @@
+tiers:
+  - name: Tier0
+    description: Real-money critical services
+    availability_target: 99.995
+    measurement_window: P30D
+    breach_definition: "availability < availability_target over measurement_window"
+  - name: Tier1
+    description: Player experience critical
+    availability_target: 99.95
+    measurement_window: P30D
+    breach_definition: "availability < availability_target over measurement_window"
+  - name: Tier2
+    description: Business support services
+    availability_target: 99.5
+    measurement_window: P30D
+    breach_definition: "availability < availability_target over measurement_window"
